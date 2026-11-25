@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-ivory text-brand-brown font-sans;
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-brown text-brand-cream px-6 py-3 font-semibold text-sm uppercase tracking-widest hover:bg-brand-chocolate transition-all duration-300 cursor-pointer;
+  }
+
+  .btn-gold {
+    @apply bg-brand-gold text-white px-6 py-3 font-semibold text-sm uppercase tracking-widest hover:bg-brand-champagne transition-all duration-300 cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply border border-brand-brown text-brand-brown px-6 py-3 font-semibold text-sm uppercase tracking-widest hover:bg-brand-brown hover:text-brand-cream transition-all duration-300 cursor-pointer;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl font-bold text-brand-brown;
+  }
+
+  .section-subtitle {
+    @apply text-brand-taupe text-sm md:text-base font-light tracking-widest uppercase mt-2;
+  }
+
+  .product-card {
+    @apply bg-white cursor-pointer overflow-hidden;
+  }
+
+  .product-card-img {
+    @apply w-full h-80 object-cover transition-transform duration-500 group-hover:scale-105;
+  }
+
+  .gold-divider {
+    @apply h-px bg-brand-gold my-6;
+  }
+
+  .mega-menu {
+    @apply absolute top-full left-0 w-full bg-white shadow-2xl border-t-2 border-brand-gold z-50 animate-slide-down;
+  }
+
+  .nav-link {
+    @apply text-brand-brown text-sm font-semibold uppercase tracking-widest hover:text-brand-gold transition-colors duration-200 py-2 px-1 relative;
+  }
+
+  .nav-link::after {
+    @apply content-[''] absolute bottom-0 left-0 w-0 h-0.5 bg-brand-gold transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .wishlist-btn {
+    @apply absolute top-3 right-3 bg-white rounded-full p-2 shadow-md hover:scale-110 transition-transform duration-200 opacity-0 group-hover:opacity-100;
+  }
+
+  .size-btn {
+    @apply border border-brand-beige px-3 py-1 text-sm text-brand-brown hover:border-brand-brown transition-colors duration-200 cursor-pointer;
+  }
+
+  .size-btn-active {
+    @apply border-brand-brown bg-brand-brown text-brand-cream;
+  }
+
+  .filter-checkbox {
+    @apply w-4 h-4 text-brand-gold border-brand-beige rounded focus:ring-brand-gold cursor-pointer;
+  }
+
+  .breadcrumb-item {
+    @apply text-sm text-brand-taupe hover:text-brand-brown transition-colors;
+  }
+
+  .input-field {
+    @apply w-full border border-brand-beige px-4 py-3 text-sm text-brand-brown placeholder-brand-taupe focus:outline-none focus:border-brand-gold bg-white;
+  }
+
+  .select-field {
+    @apply w-full border border-brand-beige px-4 py-3 text-sm text-brand-brown focus:outline-none focus:border-brand-gold bg-white appearance-none cursor-pointer;
+  }
+
+  .admin-card {
+    @apply bg-white p-6 shadow-sm border border-brand-beige;
+  }
+
+  .admin-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-brand-taupe bg-brand-cream;
+  }
+
+  .admin-table td {
+    @apply px-4 py-4 text-sm text-brand-brown border-b border-brand-beige;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8EF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8A58F;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C89A3C;
+}
+
+/* Swiper custom styles */
+.swiper-pagination-bullet {
+  background: #B8A58F !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #C89A3C !important;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #3B2115 !important;
+}
+
+/* Toast customization */
+.toast-custom {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+
+/* Announcement bar */
+.announcement-bar {
+  background: #3B2115;
+  color: #D9B66D;
+}
+
+/* Hero section */
+.hero-gradient {
+  background: linear-gradient(to right, rgba(59,33,21,0.8) 0%, rgba(59,33,21,0.4) 50%, transparent 100%);
+}
+
+/* Premium shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #E9DCCB 25%, #FFF8EF 50%, #E9DCCB 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Page transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
