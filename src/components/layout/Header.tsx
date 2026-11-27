@@ -112,13 +112,17 @@ export default function Header() {
 
             {/* Women mega menu */}
             <div
-              className="relative"
+              className="py-2"
               onMouseEnter={() => setMegaMenu('women')}
               onMouseLeave={() => setMegaMenu(null)}
             >
-              <button className="nav-link flex items-center gap-1">
+              <Link
+                to="/women"
+                onClick={() => setMegaMenu(null)}
+                className="nav-link flex items-center gap-1"
+              >
                 Women <ChevronDown size={14} className={`transition-transform ${megaMenu === 'women' ? 'rotate-180' : ''}`} />
-              </button>
+              </Link>
               {megaMenu === 'women' && (
                 <div className="mega-menu">
                   <div className="max-w-screen-2xl mx-auto px-8 py-8 grid grid-cols-4 gap-8">
@@ -170,13 +174,17 @@ export default function Header() {
 
             {/* Men mega menu */}
             <div
-              className="relative"
+              className="py-2"
               onMouseEnter={() => setMegaMenu('men')}
               onMouseLeave={() => setMegaMenu(null)}
             >
-              <button className="nav-link flex items-center gap-1">
+              <Link
+                to="/men"
+                onClick={() => setMegaMenu(null)}
+                className="nav-link flex items-center gap-1"
+              >
                 Men <ChevronDown size={14} className={`transition-transform ${megaMenu === 'men' ? 'rotate-180' : ''}`} />
-              </button>
+              </Link>
               {megaMenu === 'men' && (
                 <div className="mega-menu">
                   <div className="max-w-screen-2xl mx-auto px-8 py-8 grid grid-cols-4 gap-8">
@@ -228,13 +236,17 @@ export default function Header() {
 
             {/* Collections mega menu */}
             <div
-              className="relative"
+              className="py-2"
               onMouseEnter={() => setMegaMenu('collections')}
               onMouseLeave={() => setMegaMenu(null)}
             >
-              <button className="nav-link flex items-center gap-1">
+              <Link
+                to="/collections/everyday-edit"
+                onClick={() => setMegaMenu(null)}
+                className="nav-link flex items-center gap-1"
+              >
                 Collections <ChevronDown size={14} className={`transition-transform ${megaMenu === 'collections' ? 'rotate-180' : ''}`} />
-              </button>
+              </Link>
               {megaMenu === 'collections' && (
                 <div className="mega-menu">
                   <div className="max-w-screen-2xl mx-auto px-8 py-8 flex gap-8">

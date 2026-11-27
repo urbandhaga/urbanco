@@ -32,13 +32,19 @@ export default function ProductListingPage({ gender, filter }: ProductListingPag
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [gridView, setGridView] = useState<2 | 4>(4);
   const [sortBy, setSortBy] = useState('recommended');
-  const [selectedCategories, setSelectedCategories] = useState<string[]>(
-    category ? [category] : []
-  );
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 10000]);
   const [minDiscount, setMinDiscount] = useState(0);
+
+  useEffect(() => {
+    setSelectedCategories([]);
+    setSelectedSizes([]);
+    setSelectedColors([]);
+    setPriceRange([0, 10000]);
+    setMinDiscount(0);
+  }, [effectiveGender, filter, slug, category]);
 
   // Page title/description based on context
   const pageInfo = useMemo(() => {
@@ -101,11 +107,29 @@ export default function ProductListingPage({ gender, filter }: ProductListingPag
 
     // Filter by category param
     if (category) {
-      const catName = category.replace(/-/g, ' ').toLowerCase();
-      result = result.filter(
-        (p) =>
-          p.category.toLowerCase().includes(catName) ||
-          p.tags.some((t) => t.toLowerCase().includes(catName))
+      const categorySlugMap: Record<string, string[]> = {
+        tops: ['tops'],
+        tshirts: ['t-shirts', 'tshirts'],
+        shirts: ['shirts'],
+        dresses: ['dresses'],
+        jeans: ['jeans'],
+        trousers: ['trousers'],
+        'coord-sets': ['co-ord sets', 'coord'],
+        'ethnic-wear': ['ethnic wear', 'ethnic'],
+        'casual-wear': ['casual'],
+        hoodies: ['hoodies'],
+        sweatshirts: ['sweatshirts'],
+        jackets: ['jackets'],
+      };
+      const terms = categorySlugMap[category.toLowerCase()] || [
+        category.replace(/-/g, ' ').toLowerCase(),
+      ];
+      result = result.filter((p) =>
+        terms.some(
+          (term) =>
+            p.category.toLowerCase().includes(term) ||
+            p.tags.some((t) => t.toLowerCase().includes(term))
+        )
       );
     }
 
